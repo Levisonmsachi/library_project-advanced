@@ -1,0 +1,79 @@
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }} - Library{% endblock %}
+
+{% block content %}
+<div class="grid-2" style="margin-bottom: 32px;">
+    <div style="display: flex; flex-direction: column;">
+        <div style="background: linear-gradient(135deg, var(--secondary) 0%, #1e40af 100%); border-radius: 12px; height: 400px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px;">
+            <span class="material-icons" style="font-size: 120px; color: white;">menu_book</span>
+        </div>
+    </div>
+
+    <div>
+        <h1 style="margin-bottom: 8px;">{{ book.title }}</h1>
+        <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 6px;">
+            <span class="material-icons" style="font-size: 20px;">person</span>
+            by {{ book.author }}
+        </p>
+
+        <div class="card" style="margin-bottom: 24px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <div>
+                    <p style="font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;">
+                        <span class="material-icons" style="font-size: 14px; vertical-align: middle;">qr_code</span>
+                        ISBN
+                    </p>
+                    <p style="font-weight: 600; color: var(--text-primary);">{{ book.isbn }}</p>
+                </div>
+
+                <div>
+                    <p style="font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px;">
+                        <span class="material-icons" style="font-size: 14px; vertical-align: middle;">calendar_today</span>
+                        Added
+                    </p>
+                    <p style="font-weight: 600; color: var(--text-primary);">{{ book.created_at|date:"M d, Y" }}</p>
+                </div>
+            </div>
+
+            <div style="padding-top: 16px; border-top: 1px solid var(--border);">
+                <p style="font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px;">
+                    <span class="material-icons" style="font-size: 14px; vertical-align: middle;">info</span>
+                    Availability Status
+                </p>
+                {% if book.is_available %}
+                    <span class="badge badge-success" style="font-size: 13px; padding: 8px 14px;">
+                        <span class="material-icons">check_circle</span>
+                        Available Now
+                    </span>
+                {% else %}
+                    <span class="badge badge-danger" style="font-size: 13px; padding: 8px 14px;">
+                        <span class="material-icons">cancel</span>
+                        Currently Checked Out
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <span class="material-icons">description</span>
+                Description
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">{{ book.description }}</p>
+        </div>
+    </div>
+</div>
+
+<div style="display: flex; gap: 12px;">
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">
+        <span class="material-icons">arrow_back</span>
+        All Books
+    </a>
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+        <span class="material-icons">home</span>
+        Home
+    </a>
+</div>
+
+{% endblock %}

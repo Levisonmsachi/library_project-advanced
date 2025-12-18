@@ -1,0 +1,226 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Modern Library{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'books/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="material-icons">local_library</span>
+                <span>Modern Library</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="{% url 'home' %}" class="nav-link">
+                    <span class="material-icons">home</span>
+                    <span>Home</span>
+                </a>
+                <a href="{% url 'book_list' %}" class="nav-link">
+                    <span class="material-icons">menu_book</span>
+                    <span>Books</span>
+                </a>
+                <a href="{% url 'category_list' %}" class="nav-link">
+                    <span class="material-icons">category</span>
+                    <span>Categories</span>
+                </a>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="nav-link">
+                        <span class="material-icons">person</span>
+                        <span>Profile</span>
+                    </a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'dashboard' %}" class="nav-link">
+                            <span class="material-icons">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="{% url 'add_book' %}" class="nav-link">
+                            <span class="material-icons">add_circle</span>
+                            <span>Add Book</span>
+                        </a>
+                    {% endif %}
+                    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link" style="background:none;border:none;cursor:pointer;">
+                            <span class="material-icons">logout</span>
+                            <span>Logout</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">
+                        <span class="material-icons">login</span>
+                        <span>Login</span>
+                    </a>
+                    <a href="{% url 'register' %}" class="nav-link">
+                        <span class="material-icons">person_add</span>
+                        <span>Register</span>
+                    </a>
+                {% endif %}
+            </div>
+            
+            <!-- Mobile menu toggle -->
+            <button class="mobile-menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu(this)">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Messages -->
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    <span class="material-icons">
+                        {% if message.tags == 'success' %}check_circle
+                        {% elif message.tags == 'error' %}error
+                        {% elif message.tags == 'warning' %}warning
+                        {% else %}info{% endif %}
+                    </span>
+                    <span>{{ message }}</span>
+                    <button onclick="this.parentElement.remove()" class="close-btn">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <div class="footer-logo">
+                    <span class="material-icons">local_library</span>
+                    <h3>Modern Library</h3>
+                </div>
+                <p>Your gateway to knowledge and imagination. Discover, borrow, and enjoy thousands of books.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook" class="social-link">
+                        <span class="material-icons">facebook</span>
+                    </a>
+                    <a href="#" title="Twitter" class="social-link">
+                        <span class="material-icons">twitter</span>
+                    </a>
+                    <a href="#" title="Instagram" class="social-link">
+                        <span class="material-icons">instagram</span>
+                    </a>
+                    <a href="#" title="LinkedIn" class="social-link">
+                        <span class="material-icons">linked_camera</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>
+                    <span class="material-icons footer-section-icon">menu_book</span>
+                    Quick Links
+                </h4>
+                <ul class="footer-links">
+                    <li><a href="{% url 'book_list' %}"><span class="material-icons">arrow_right</span> Browse Books</a></li>
+                    <li><a href="{% url 'category_list' %}"><span class="material-icons">arrow_right</span> Categories</a></li>
+                    <li><a href="{% url 'contact' %}"><span class="material-icons">arrow_right</span> Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>
+                    <span class="material-icons footer-section-icon">info</span>
+                    Library Info
+                </h4>
+                <ul class="footer-info">
+                    <li><strong>LEVVIE-LIVVIE</strong></li>
+                    <li class="info-item">
+                        <span class="material-icons">phone</span>
+                        <a href="tel:+265887071763">+265887071763</a>
+                    </li>
+                    <li class="info-item">
+                        <span class="material-icons">email</span>
+                        <a href="mailto:levisonmsachi03@gmail.com">levisonmsachi03@gmail.com</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>
+                    <span class="material-icons footer-section-icon">access_time</span>
+                    Hours
+                </h4>
+                <ul class="footer-hours">
+                    <li><span class="day">Mon-Fri:</span> <span class="time">9AM - 8PM</span></li>
+                    <li><span class="day">Saturday:</span> <span class="time">10AM - 6PM</span></li>
+                    <li><span class="day">Sunday:</span> <span class="time">12PM - 5PM</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-divider"></div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Modern Library. All rights reserved.</p>
+            <p>Developed by <strong>LEVVIE-LIVVIE</strong> with <span class="material-icons heart-icon">favorite</span></p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMobileMenu(btn) {
+            const menu = document.querySelector('.nav-links');
+            menu.classList.toggle('active');
+            if (btn) {
+                btn.setAttribute('aria-expanded', menu.classList.contains('active') ? 'true' : 'false');
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const menu = document.querySelector('.nav-links');
+            const btn = document.querySelector('.mobile-menu-toggle');
+            if (!menu || !btn) return;
+
+            const clickedInsideMenu = menu.contains(e.target);
+            const clickedButton = btn.contains(e.target);
+
+            if (!clickedInsideMenu && !clickedButton) {
+                menu.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close mobile menu on navigation
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+            link.addEventListener('click', () => {
+                const menu = document.querySelector('.nav-links');
+                const btn = document.querySelector('.mobile-menu-toggle');
+                if (!menu || !btn) return;
+                menu.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(() => {
+            const messages = document.querySelectorAll('.alert');
+            messages.forEach(msg => {
+                msg.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

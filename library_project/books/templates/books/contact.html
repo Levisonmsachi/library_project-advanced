@@ -1,0 +1,135 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Contact - Modern Library{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you. Reach us directly or send a message below.</p>
+</div>
+
+<div class="grid-2" style="align-items: start; margin-bottom: 2.5rem;">
+    <div class="card">
+        <h3 style="margin-bottom: 1rem;">Direct Contact</h3>
+        <div style="display: grid; gap: 0.75rem;">
+            <div style="display:flex; gap: 0.75rem; align-items:center;">
+                <span class="material-icons" style="color: var(--secondary);">person</span>
+                <div>
+                    <div style="font-weight: 700; color: var(--text-primary);">LEVVIE-LIVVIE</div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Made by LEVVIE-LIVVIE</div>
+                </div>
+            </div>
+            <div style="display:flex; gap: 0.75rem; align-items:center;">
+                <span class="material-icons" style="color: var(--secondary);">call</span>
+                <div>
+                    <div style="font-weight: 600; color: var(--text-primary);">+265887071763</div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Phone</div>
+                </div>
+            </div>
+            <div style="display:flex; gap: 0.75rem; align-items:center;">
+                <span class="material-icons" style="color: var(--secondary);">email</span>
+                <div>
+                    <a href="mailto:levisonmsachi03@gmail.com" style="font-weight: 600;">levisonmsachi03@gmail.com</a>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Email</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, rgba(102,126,234,0.12), rgba(118,75,162,0.10)); border: 1px solid rgba(102,126,234,0.22);">
+        <h3 style="margin-bottom: 0.5rem;">Response Time</h3>
+        <p style="margin: 0;">We typically respond within <strong>24 hours</strong>. For urgent issues, please call us.</p>
+    </div>
+</div>
+
+<div class="section-title">
+    <h1>
+        <span class="material-icons">mail</span>
+        Get In Touch
+    </h1>
+    <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+</div>
+
+<div class="grid-2">
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="card">
+            <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span class="material-icons">location_on</span>
+                Location
+            </h3>
+            <p style="color: var(--text-secondary);">Library Management System</p>
+        </div>
+
+        <div class="card">
+            <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span class="material-icons">email</span>
+                Email
+            </h3>
+            <p style="color: var(--text-secondary);">
+                <a href="mailto:levisonmsachi03@gmail.com" style="color: var(--primary); text-decoration: none;">
+                    levisonmsachi03@gmail.com
+                </a>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span class="material-icons">phone</span>
+                Phone
+            </h3>
+            <p style="color: var(--text-secondary);">
+                <a href="tel:+265887071763" style="color: var(--primary); text-decoration: none;">
+                    +265887071763
+                </a>
+            </p>
+        </div>
+
+        <div class="card">
+            <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span class="material-icons">schedule</span>
+                Hours
+            </h3>
+            <p style="color: var(--text-secondary);">
+                Monday - Friday: 9:00 AM - 6:00 PM<br>
+                Saturday: 10:00 AM - 4:00 PM<br>
+                Sunday: Closed
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="display: flex; align-items: center; gap: 8px; margin-bottom: 24px;">
+            <span class="material-icons">edit</span>
+            Send us a Message
+        </h3>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        <span class="material-icons">edit</span>
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">
+                            <span class="material-icons">error</span>
+                            {% for error in field.errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <span class="material-icons">send</span>
+                Send Message
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} - Modern Library{% endblock %}
+
+{% block content %}
+<div class="category-header">
+    <div class="category-icon">
+        <span class="material-icons">category</span>
+    </div>
+    <div>
+        <h1>{{ category.name }}</h1>
+        {% if category.description %}
+        <p>{{ category.description }}</p>
+        {% endif %}
+        <p class="text-muted">{{ books.count }} book{{ books.count|pluralize }} in this category</p>
+    </div>
+</div>
+
+<div class="books-grid">
+    {% for book in books %}
+    <div class="book-card card-hover">
+        <div class="book-cover">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            {% else %}
+                <div class="book-cover-placeholder">
+                    <span class="material-icons">menu_book</span>
+                </div>
+            {% endif %}
+        </div>
+        <div class="book-info">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <p class="book-author">by {{ book.author }}</p>
+            
+            <div class="book-meta">
+                {% if book.available_copies > 0 %}
+                <span class="badge badge-success">
+                    <span class="material-icons">check</span>
+                    Available
+                </span>
+                {% else %}
+                <span class="badge badge-danger">
+                    <span class="material-icons">close</span>
+                    Unavailable
+                </span>
+                {% endif %}
+            </div>
+            
+            <div class="book-actions">
+                <a href="{% url 'book_detail' book.pk %}" class="btn btn-primary btn-sm btn-block">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <span class="material-icons empty-icon">inbox</span>
+        <h3>No books in this category</h3>
+        <p>Books will appear here once added to this category</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div style="margin-top: 2rem;">
+    <a href="{% url 'category_list' %}" class="btn btn-secondary">
+        <span class="material-icons">arrow_back</span>
+        Back to Categories
+    </a>
+</div>
+
+<style>
+.category-header {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.category-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-icon .material-icons {
+    font-size: 3rem;
+    color: white;
+}
+</style>
+{% endblock %}

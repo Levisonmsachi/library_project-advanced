@@ -1,0 +1,109 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Register New Book - Library{% endblock %}
+
+{% block content %}
+<div class="section-title">
+    <h1>
+        <span class="material-icons">app_registration</span>
+        Register New Book
+    </h1>
+    <p>Quickly register a new book with essential information</p>
+</div>
+
+<div class="grid" style="max-width: 600px;">
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="{{ form.title.id_for_label }}">
+                    <span class="material-icons">title</span>
+                    {{ form.title.label }}
+                </label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="form-error">
+                        <span class="material-icons">error</span>
+                        {{ form.title.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.author.id_for_label }}">
+                    <span class="material-icons">person</span>
+                    {{ form.author.label }}
+                </label>
+                {{ form.author }}
+                {% if form.author.errors %}
+                    <div class="form-error">
+                        <span class="material-icons">error</span>
+                        {{ form.author.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.isbn.id_for_label }}">
+                    <span class="material-icons">qr_code</span>
+                    {{ form.isbn.label }}
+                </label>
+                {{ form.isbn }}
+                {% if form.isbn.errors %}
+                    <div class="form-error">
+                        <span class="material-icons">error</span>
+                        {{ form.isbn.errors }}
+                    </div>
+                {% endif %}
+                <small style="color: var(--text-secondary); display: block; margin-top: 4px;">
+                    <span class="material-icons" style="font-size: 14px; vertical-align: middle;">info</span>
+                    Example: 9780743273565 (13 digits, numbers only)
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.publication_year.id_for_label }}">
+                    <span class="material-icons">calendar_today</span>
+                    {{ form.publication_year.label }}
+                </label>
+                {{ form.publication_year }}
+                {% if form.publication_year.errors %}
+                    <div class="form-error">
+                        <span class="material-icons">error</span>
+                        {{ form.publication_year.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="error-box">
+                    <span class="material-icons">warning</span>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div style="display: flex; gap: 12px; margin-top: 32px;">
+                <button type="submit" class="btn btn-primary">
+                    <span class="material-icons">check</span>
+                    Register Book
+                </button>
+                <a href="{% url 'book_list' %}" class="btn btn-secondary">
+                    <span class="material-icons">close</span>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div style="margin-top: 32px;">
+    <div style="padding: 20px; background: var(--primary-light); border-left: 4px solid var(--primary); border-radius: var(--radius);">
+        <p style="color: var(--primary-dark); margin: 0; display: flex; align-items: center; gap: 8px;">
+            <span class="material-icons">lightbulb</span>
+            <strong>Registration Tip:</strong> Ensure all fields are filled correctly. The ISBN must be exactly 13 digits.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

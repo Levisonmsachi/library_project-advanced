@@ -1,0 +1,640 @@
+{% extends 'books/base.html' %}
+
+{% block title %}Home - Modern Library{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-premium">
+    <div class="hero-content">
+        <h1>Welcome to Modern Library</h1>
+        <p>Discover, Borrow, and Enjoy Thousands of Books from Our Curated Collection</p>
+        <div class="hero-actions">
+            <a href="{% url 'book_list' %}" class="btn btn-primary">
+                <span class="material-icons">search</span>
+                Start Exploring
+            </a>
+            <a href="{% url 'category_list' %}" class="btn btn-secondary" style="background: rgba(255,255,255,0.2); color: white; border: 1px solid white;">
+                <span class="material-icons">category</span>
+                Browse Categories
+            </a>
+        </div>
+    </div>
+    <div class="hero-decoration">
+        <div class="floating-book floating-book-1"></div>
+        <div class="floating-book floating-book-2"></div>
+        <div class="floating-book floating-book-3"></div>
+    </div>
+</div>
+
+<!-- Stats Overview -->
+<section class="stats-section">
+    <div class="stats-title">
+        <h2>Your Library at a Glance</h2>
+        <p>Discover the scale of our amazing collection</p>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card premium">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));">
+                <span class="material-icons">collections_bookmark</span>
+            </div>
+            <div class="stat-number" style="color: var(--primary);">{{ total_books }}</div>
+            <div class="stat-label">Total Books</div>
+            <p class="stat-desc">Carefully curated collection</p>
+        </div>
+
+        <div class="stat-card premium">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--success), #059669);">
+                <span class="material-icons">check_circle</span>
+            </div>
+            <div class="stat-number" style="color: var(--success);">{{ available_books }}</div>
+            <div class="stat-label">Ready to Borrow</div>
+            <p class="stat-desc">Available for checkout now</p>
+        </div>
+
+        <div class="stat-card premium">
+            <div class="stat-icon" style="background: linear-gradient(135deg, var(--secondary), #1e40af);">
+                <span class="material-icons">people</span>
+            </div>
+            <div class="stat-number" style="color: var(--secondary);">Member</div>
+            <div class="stat-label">Community</div>
+            <p class="stat-desc">Join our readers</p>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Books Section -->
+<section class="books-section">
+    <div class="section-header">
+        <div>
+            <h2><span class="material-icons section-icon">auto_stories</span>Recently Added</h2>
+            <p>Explore the latest additions to our collection</p>
+        </div>
+        <a href="{% url 'book_list' %}" class="view-all-btn">View All <span class="material-icons">arrow_forward</span></a>
+    </div>
+
+    {% if recent_books %}
+        <div class="grid-3">
+            {% for book in recent_books %}
+                <a href="{% url 'book_detail' book.pk %}" class="book-card premium-card">
+                    <div class="book-cover-premium">
+                        <div class="book-cover-icon">
+                            <span class="material-icons">auto_stories</span>
+                        </div>
+                        <div class="availability-badge">
+                            {% if book.is_available %}
+                                <span class="badge-inline badge-success">Available</span>
+                            {% else %}
+                                <span class="badge-inline badge-danger">Checked Out</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="book-content">
+                        <h3 class="book-title">{{ book.title }}</h3>
+                        <p class="book-author">{{ book.author }}</p>
+                        <div class="book-meta">
+                            <span><span class="material-icons">calendar_today</span> {{ book.publication_year }}</span>
+                            {% if book.rating %}
+                            <span class="rating">⭐ {{ book.rating|floatformat:1 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <span class="material-icons">auto_stories</span>
+            </div>
+            <h3>No Recent Books</h3>
+            <p>No books have been added yet. Check back soon!</p>
+        </div>
+    {% endif %}
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <h2>Why Choose Our Library?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-icons">search</span>
+            </div>
+            <h3>Smart Search</h3>
+            <p>Find books by title, author, category, or ISBN with our advanced search capabilities</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-icons">star</span>
+            </div>
+            <h3>Ratings & Reviews</h3>
+            <p>Read reviews from other members and share your own thoughts about books</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-icons">bookmark</span>
+            </div>
+            <h3>Wishlist</h3>
+            <p>Save books to your wishlist and get notified when they become available</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">
+                <span class="material-icons">history</span>
+            </div>
+            <h3>Track Reading</h3>
+            <p>Keep track of your reading progress and maintain your borrowing history</p>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-premium">
+    <div class="cta-content">
+        <h2>Ready to Start Your Reading Journey?</h2>
+        <p>Join thousands of book lovers and explore our incredible collection today</p>
+        <div class="cta-buttons">
+            <a href="{% url 'book_list' %}" class="btn btn-primary">
+                <span class="material-icons">explore</span>
+                Browse All Books
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-secondary" style="background: rgba(255,255,255,0.15); border: 1px solid white; color: white;">
+                <span class="material-icons">mail</span>
+                Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-premium">
+    <div class="info-container">
+        <div class="info-box-premium">
+            <span class="material-icons">info</span>
+            <h3>Powered by Django</h3>
+            <p>This modern library system is built with Django's powerful framework, featuring a robust database architecture and dynamic content management.</p>
+        </div>
+        <div class="contact-box-premium">
+            <span class="material-icons">phone</span>
+            <h3>Get in Touch</h3>
+            <div class="contact-info">
+                <p><strong>LEVVIE-LIVVIE</strong></p>
+                <p>📞 +265887071763</p>
+                <p>📧 <a href="mailto:levisonmsachi03@gmail.com">levisonmsachi03@gmail.com</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.hero-premium {
+    position: relative;
+    text-align: center;
+    padding: var(--spacing-5xl) var(--spacing-2xl);
+    background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-5xl);
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-premium h1 {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-lg);
+    color: var(--white);
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.hero-premium p {
+    font-size: var(--font-size-xl);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: var(--spacing-3xl);
+    animation: fadeInUp 0.6s ease-out 0.1s backwards;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--spacing-2xl);
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.6s ease-out 0.2s backwards;
+}
+
+.hero-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.floating-book {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-md);
+}
+
+.floating-book-1 {
+    top: 10%;
+    right: 10%;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-book-2 {
+    top: 50%;
+    right: 5%;
+    animation: float 5s ease-in-out infinite 1s;
+}
+
+.floating-book-3 {
+    bottom: 10%;
+    right: 15%;
+    animation: float 6s ease-in-out infinite 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stats-section {
+    margin: var(--spacing-5xl) 0;
+}
+
+.stats-title {
+    text-align: center;
+    margin-bottom: var(--spacing-4xl);
+}
+
+.stats-title h2 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.stats-title p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+.stat-card.premium {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-3xl);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    transition: var(--transition-all);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card.premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+}
+
+.stat-card.premium:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-xl);
+    color: white;
+}
+
+.stat-icon .material-icons {
+    font-size: 32px;
+}
+
+.stat-desc {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-md);
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-2xl);
+}
+
+.section-header h2 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.section-header p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+.view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: linear-gradient(135deg, var(--secondary), var(--info));
+    color: white;
+    border-radius: var(--radius-full);
+    font-weight: var(--font-semibold);
+    transition: var(--transition-all);
+    white-space: nowrap;
+}
+
+.view-all-btn:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.book-card.premium-card {
+    position: relative;
+    height: 100%;
+}
+
+.book-cover-premium {
+    background: linear-gradient(135deg, var(--secondary) 0%, #1e40af 100%);
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.book-cover-icon .material-icons {
+    font-size: 100px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.availability-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.badge-inline {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-semibold);
+}
+
+.badge-inline.badge-success {
+    background: var(--success);
+    color: white;
+}
+
+.badge-inline.badge-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.book-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-top: var(--spacing-md);
+}
+
+.book-meta span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.book-meta .material-icons {
+    font-size: 16px;
+}
+
+.rating {
+    background: var(--warning-light);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    color: var(--warning-dark);
+}
+
+.books-section {
+    margin: var(--spacing-5xl) 0;
+}
+
+.features-section {
+    margin: var(--spacing-5xl) 0;
+    padding: var(--spacing-4xl);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.features-section h2 {
+    text-align: center;
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-4xl);
+    color: var(--text-primary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-3xl);
+}
+
+.feature-card {
+    background: var(--surface);
+    padding: var(--spacing-3xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition-all);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+    color: white;
+}
+
+.feature-icon .material-icons {
+    font-size: 28px;
+}
+
+.feature-card h3 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.cta-premium {
+    margin: var(--spacing-5xl) 0;
+    padding: var(--spacing-5xl) var(--spacing-3xl);
+    background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+    border-radius: var(--radius-xl);
+    text-align: center;
+    color: var(--white);
+    box-shadow: var(--shadow-xl);
+}
+
+.cta-content h2 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--white);
+}
+
+.cta-content p {
+    font-size: var(--font-size-xl);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--spacing-3xl);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: var(--spacing-2xl);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.info-premium {
+    margin: var(--spacing-5xl) 0;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-3xl);
+}
+
+.info-box-premium,
+.contact-box-premium {
+    padding: var(--spacing-3xl);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.info-box-premium .material-icons,
+.contact-box-premium .material-icons {
+    font-size: 40px;
+    color: var(--primary);
+    align-self: flex-start;
+}
+
+.info-box-premium h3,
+.contact-box-premium h3 {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.info-box-premium p,
+.contact-box-premium p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.contact-info a {
+    color: var(--primary);
+    font-weight: var(--font-semibold);
+}
+
+@media (max-width: 768px) {
+    .hero-premium h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    .hero-premium p {
+        font-size: var(--font-size-base);
+    }
+
+    .hero-actions {
+        gap: var(--spacing-lg);
+    }
+
+    .section-header {
+        flex-direction: column;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

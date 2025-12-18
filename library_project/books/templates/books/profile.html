@@ -1,0 +1,265 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}My Profile - Modern Library{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" alt="{{ user.get_full_name }}">
+            {% else %}
+                <span class="material-icons">person</span>
+            {% endif %}
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.get_full_name|default:user.username }}</h1>
+            <p class="profile-email">{{ user.email }}</p>
+            <p class="profile-member-since">Member since {{ profile.membership_date|date:"F Y" }}</p>
+        </div>
+        <div class="profile-actions">
+            <a href="{% url 'profile_edit' %}" class="btn btn-primary">
+                <span class="material-icons">edit</span>
+                Edit Profile
+            </a>
+        </div>
+    </div>
+    
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="material-icons stat-icon">auto_stories</span>
+            <div class="stat-number">{{ total_borrowed }}</div>
+            <div class="stat-label">Total Borrowed</div>
+        </div>
+        
+        <div class="stat-card">
+            <span class="material-icons stat-icon">check_circle</span>
+            <div class="stat-number">{{ books_read }}</div>
+            <div class="stat-label">Books Read</div>
+        </div>
+        
+        <div class="stat-card">
+            <span class="material-icons stat-icon">rate_review</span>
+            <div class="stat-number">{{ reviews_written }}</div>
+            <div class="stat-label">Reviews Written</div>
+        </div>
+        
+        <div class="stat-card">
+            <span class="material-icons stat-icon">favorite</span>
+            <div class="stat-number">{{ wishlist.count }}</div>
+            <div class="stat-label">Wishlist Items</div>
+        </div>
+    </div>
+    
+    <!-- Currently Borrowed Books -->
+    <section class="profile-section">
+        <h2>Currently Borrowed ({{ current_borrows.count }})</h2>
+        
+        {% if current_borrows %}
+        <div class="borrow-list">
+            {% for borrow in current_borrows %}
+            <div class="borrow-item">
+                <div class="borrow-book-info">
+                    <h3>{{ borrow.book.title }}</h3>
+                    <p>by {{ borrow.book.author }}</p>
+                </div>
+                <div class="borrow-meta">
+                    <div class="borrow-dates">
+                        <p><strong>Borrowed:</strong> {{ borrow.borrow_date|date:"M d, Y" }}</p>
+                        <p><strong>Due:</strong> {{ borrow.due_date|date:"M d, Y" }}</p>
+                        {% if borrow.is_overdue %}
+                        <p class="text-danger"><strong>Overdue by {{ borrow.days_overdue }} days</strong></p>
+                        {% endif %}
+                    </div>
+                    <div class="borrow-actions">
+                        <a href="{% url 'return_book' borrow.pk %}" class="btn btn-success btn-sm">
+                            <span class="material-icons">assignment_return</span>
+                            Return Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">You haven't borrowed any books yet.</p>
+        {% endif %}
+    </section>
+    
+    <!-- Currently Reading -->
+    <section class="profile-section">
+        <h2>Currently Reading ({{ currently_reading.count }})</h2>
+        
+        {% if currently_reading %}
+        <div class="books-grid">
+            {% for progress in currently_reading %}
+            <div class="book-card">
+                <div class="book-info">
+                    <h3 class="book-title">{{ progress.book.title }}</h3>
+                    <p class="book-author">by {{ progress.book.author }}</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ progress.progress_percentage }}%"></div>
+                    </div>
+                    <p class="progress-text">{{ progress.progress_percentage }}% complete</p>
+                    <a href="{% url 'update_progress' progress.book.pk %}" class="btn btn-secondary btn-sm">
+                        Update Progress
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">No books in progress.</p>
+        {% endif %}
+    </section>
+    
+    <!-- Wishlist -->
+    <section class="profile-section">
+        <h2>Wishlist ({{ wishlist.count }})</h2>
+        
+        {% if wishlist %}
+        <div class="books-grid">
+            {% for item in wishlist %}
+            <div class="book-card">
+                <div class="book-info">
+                    <h3 class="book-title">{{ item.book.title }}</h3>
+                    <p class="book-author">by {{ item.book.author }}</p>
+                    <div class="book-actions">
+                        <a href="{% url 'book_detail' item.book.pk %}" class="btn btn-primary btn-sm">
+                            View Details
+                        </a>
+                        <a href="{% url 'toggle_wishlist' item.book.pk %}" class="btn btn-danger btn-sm">
+                            Remove
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-state">Your wishlist is empty.</p>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+.profile-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-avatar .material-icons {
+    font-size: 4rem;
+    color: white;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h1 {
+    margin-bottom: 0.5rem;
+}
+
+.profile-email {
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.profile-member-since {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.profile-section {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.profile-section h2 {
+    margin-bottom: 1.5rem;
+}
+
+.borrow-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.borrow-item {
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.borrow-meta {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin: 1rem 0 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 3rem;
+}
+</style>
+{% endblock %}

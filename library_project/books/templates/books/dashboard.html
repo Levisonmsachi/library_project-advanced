@@ -1,0 +1,171 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - Modern Library{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Library Dashboard</h1>
+    <p>Overview of library statistics and activities</p>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="material-icons stat-icon">menu_book</span>
+        <div class="stat-number">{{ total_books }}</div>
+        <div class="stat-label">Total Books</div>
+    </div>
+    
+    <div class="stat-card">
+        <span class="material-icons stat-icon">people</span>
+        <div class="stat-number">{{ total_users }}</div>
+        <div class="stat-label">Total Users</div>
+    </div>
+    
+    <div class="stat-card">
+        <span class="material-icons stat-icon">auto_stories</span>
+        <div class="stat-number">{{ active_borrows }}</div>
+        <div class="stat-label">Active Borrows</div>
+    </div>
+    
+    <div class="stat-card">
+        <span class="material-icons stat-icon">warning</span>
+        <div class="stat-number">{{ overdue_books }}</div>
+        <div class="stat-label">Overdue Books</div>
+    </div>
+</div>
+
+<!-- Popular Books -->
+<section class="dashboard-section">
+    <h2>Most Borrowed Books</h2>
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Times Borrowed</th>
+                    <th>Available</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in popular_books %}
+                <tr>
+                    <td><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></td>
+                    <td>{{ book.author }}</td>
+                    <td>{{ book.borrow_count }}</td>
+                    <td>
+                        {% if book.available_copies > 0 %}
+                        <span class="badge badge-success">Yes</span>
+                        {% else %}
+                        <span class="badge badge-danger">No</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Recent Activities -->
+<div class="grid-2">
+    <section class="dashboard-section">
+        <h2>Recent Borrows</h2>
+        <div class="activity-list">
+            {% for borrow in recent_borrows %}
+            <div class="activity-item">
+                <span class="material-icons">auto_stories</span>
+                <div>
+                    <p><strong>{{ borrow.user.username }}</strong> borrowed</p>
+                    <p>{{ borrow.book.title }}</p>
+                    <p class="text-muted">{{ borrow.borrow_date|timesince }} ago</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <section class="dashboard-section">
+        <h2>Recent Reviews</h2>
+        <div class="activity-list">
+            {% for review in recent_reviews %}
+            <div class="activity-item">
+                <span class="material-icons">rate_review</span>
+                <div>
+                    <p><strong>{{ review.user.username }}</strong> reviewed</p>
+                    <p>{{ review.book.title }}</p>
+                    <div class="rating">
+                        <span class="material-icons">star</span>
+                        <span>{{ review.rating }}/5</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<style>
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.dashboard-section {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.dashboard-section h2 {
+    margin-bottom: 1.5rem;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+    background: var(--gray-50);
+    font-weight: 600;
+}
+
+.data-table tr:hover {
+    background: var(--gray-50);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-md);
+}
+
+.activity-item .material-icons {
+    color: var(--primary);
+}
+</style>
+{% endblock %}

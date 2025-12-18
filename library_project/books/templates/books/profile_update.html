@@ -1,0 +1,61 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Edit Profile - Modern Library{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <span class="material-icons form-icon">edit</span>
+            <h2>Edit Profile</h2>
+            <p>Update your profile information</p>
+        </div>
+        
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_profile_picture" class="form-label">Profile Picture</label>
+                {{ form.profile_picture }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_phone" class="form-label">Phone</label>
+                {{ form.phone }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_address" class="form-label">Address</label>
+                {{ form.address }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_date_of_birth" class="form-label">Date of Birth</label>
+                {{ form.date_of_birth }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_bio" class="form-label">Bio</label>
+                {{ form.bio }}
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Favorite Genres</label>
+                {{ form.favorite_genres }}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <span class="material-icons">save</span>
+                    Save Changes
+                </button>
+                <a href="{% url 'profile' %}" class="btn btn-secondary btn-lg">
+                    <span class="material-icons">close</span>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

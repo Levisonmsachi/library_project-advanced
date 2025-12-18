@@ -1,0 +1,423 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Categories - Modern Library{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="category-hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1><span class="material-icons category-title-icon">category</span>Browse by Category</h1>
+        <p>Explore books organized by genre and topic. Find your next favorite read!</p>
+    </div>
+</div>
+
+<!-- Categories Grid -->
+<section class="categories-section">
+    <div class="categories-intro">
+        <h2>Discover Our Collections</h2>
+        <p>Whether you're into fiction, non-fiction, mysteries, or romance, we have something for everyone.</p>
+    </div>
+
+    {% if categories %}
+    <div class="categories-grid-premium">
+        {% for category in categories %}
+        <a href="{% url 'category_detail' category.pk %}" class="category-card-premium">
+            <div class="category-icon-container">
+                <div class="category-icon" style="background: linear-gradient(135deg, {% if forloop.counter == 1 %}var(--primary), var(--primary-dark){% elif forloop.counter == 2 %}var(--success), #059669{% elif forloop.counter == 3 %}var(--secondary), #1e40af{% elif forloop.counter == 4 %}#f59e0b, #d97706{% elif forloop.counter == 5 %}#ec4899, #be185d{% else %}var(--secondary), var(--primary){% endif %});">
+                    <span class="material-icons">{% if forloop.counter == 1 %}library_books{% elif forloop.counter == 2 %}psychology{% elif forloop.counter == 3 %}code{% elif forloop.counter == 4 %}spa{% elif forloop.counter == 5 %}favorite{% else %}category{% endif %}</span>
+                </div>
+            </div>
+            <div class="category-content">
+                <h3>{{ category.name }}</h3>
+                {% if category.description %}
+                <p class="category-description">{{ category.description|truncatewords:15 }}</p>
+                {% endif %}
+                <div class="category-stats">
+                    <span class="book-count">
+                        <span class="material-icons">collections</span>
+                        {{ category.book_count }} book{{ category.book_count|pluralize }}
+                    </span>
+                    <span class="explore-arrow">
+                        <span class="material-icons">arrow_forward</span>
+                    </span>
+                </div>
+            </div>
+            <div class="category-hover-effect"></div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">
+            <span class="material-icons">category</span>
+        </div>
+        <h3>No categories yet</h3>
+        <p>Categories will appear here once added by administrators</p>
+        <a href="{% url 'book_list' %}" class="btn btn-primary" style="margin-top: 2rem;">
+            <span class="material-icons">search</span>
+            Browse All Books
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Info Section -->
+<section class="category-info-section">
+    <div class="info-cards">
+        <div class="info-card-category">
+            <div class="info-icon">
+                <span class="material-icons">auto_stories</span>
+            </div>
+            <h3>Diverse Collection</h3>
+            <p>We organize books into multiple categories to help you find exactly what you're looking for.</p>
+        </div>
+        <div class="info-card-category">
+            <div class="info-icon">
+                <span class="material-icons">track_changes</span>
+            </div>
+            <h3>Easy Navigation</h3>
+            <p>Click on any category to see all books in that genre with ratings and availability status.</p>
+        </div>
+        <div class="info-card-category">
+            <div class="info-icon">
+                <span class="material-icons">star</span>
+            </div>
+            <h3>Community Ratings</h3>
+            <p>See ratings from other members to help you choose the best books in each category.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+.category-hero {
+    position: relative;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-end) 100%);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    margin-bottom: 4rem;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,40 Q300,10 600,40 T1200,40 L1200,120 L0,120 Z" fill="%23ffffff" opacity="0.1"/></svg>') no-repeat bottom;
+    background-size: cover;
+    animation: wave 6s linear infinite;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(100%); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.category-hero h1 {
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--spacing-lg);
+    color: var(--white);
+    animation: slideInDown 0.6s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+}
+
+.category-title-icon {
+    font-size: 56px !important;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.category-hero p {
+    font-size: var(--font-size-xl);
+    color: rgba(255, 255, 255, 0.95);
+    animation: slideInUp 0.6s ease-out 0.1s backwards;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.categories-section {
+    margin: 3rem 0;
+}
+
+.categories-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.categories-intro h2 {
+    font-size: var(--font-size-4xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.categories-intro p {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.categories-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.category-card-premium {
+    position: relative;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    transition: var(--transition-all);
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    height: 100%;
+    min-height: 320px;
+}
+
+.category-card-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+}
+
+.category-card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary);
+}
+
+.category-icon-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.category-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 40px;
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-all);
+}
+
+.category-card-premium:hover .category-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.category-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    z-index: 2;
+    position: relative;
+}
+
+.category-content h3 {
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    font-weight: var(--font-bold);
+}
+
+.category-description {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: var(--spacing-md);
+}
+
+.category-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.book-count {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--primary);
+    font-weight: var(--font-semibold);
+    font-size: var(--font-size-sm);
+}
+
+.book-count .material-icons {
+    font-size: 20px;
+}
+
+.explore-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    color: var(--primary);
+    transition: var(--transition-all);
+}
+
+.category-card-premium:hover .explore-arrow {
+    background: var(--primary);
+    color: white;
+    transform: translateX(5px);
+}
+
+.explore-arrow .material-icons {
+    font-size: 18px;
+}
+
+.category-hover-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: var(--transition-all);
+    z-index: 1;
+}
+
+.category-card-premium:hover .category-hover-effect {
+    opacity: 1;
+}
+
+.category-info-section {
+    margin: 4rem 0;
+    padding: 3rem;
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+}
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.info-card-category {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition-all);
+}
+
+.info-card-category:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+}
+
+.info-icon .material-icons {
+    font-size: 32px;
+}
+
+.info-card-category h3 {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.info-card-category p {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .category-hero h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    .category-hero p {
+        font-size: var(--font-size-base);
+    }
+
+    .categories-grid-premium {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .categories-intro h2 {
+        font-size: var(--font-size-3xl);
+    }
+}
+</style>
+{% endblock %}

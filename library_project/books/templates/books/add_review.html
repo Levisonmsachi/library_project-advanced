@@ -1,0 +1,73 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Write Review - Modern Library{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <span class="material-icons form-icon">rate_review</span>
+            <h2>Write a Review</h2>
+            <p>Share your thoughts about "{{ book.title }}"</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label class="form-label">Rating</label>
+                <div class="rating-input">
+                    {{ form.rating }}
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="id_title" class="form-label">Review Title</label>
+                {{ form.title }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_comment" class="form-label">Your Review</label>
+                {{ form.comment }}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <span class="material-icons">send</span>
+                    Submit Review
+                </button>
+                <a href="{% url 'book_detail' book.pk %}" class="btn btn-secondary btn-lg">
+                    <span class="material-icons">close</span>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.rating-input {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.rating-input label {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: var(--transition-all);
+}
+
+.rating-input input[type="radio"] {
+    display: none;
+}
+
+.rating-input input[type="radio"]:checked + label {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+</style>
+{% endblock %}

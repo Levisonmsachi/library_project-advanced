@@ -1,0 +1,57 @@
+{% extends 'books/base.html' %}
+{% load static %}
+
+{% block title %}Update Reading Progress - Modern Library{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card">
+        <div class="form-header">
+            <span class="material-icons form-icon">auto_stories</span>
+            <h2>Update Reading Progress</h2>
+            <p>Track your progress for "{{ book.title }}"</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="id_status" class="form-label">Status</label>
+                {{ form.status }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_progress_percentage" class="form-label">Progress (%)</label>
+                {{ form.progress_percentage }}
+                <p class="form-text">Enter a value between 0 and 100</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="id_started_date" class="form-label">Started Date</label>
+                {{ form.started_date }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_finished_date" class="form-label">Finished Date</label>
+                {{ form.finished_date }}
+            </div>
+            
+            <div class="form-group">
+                <label for="id_notes" class="form-label">Notes</label>
+                {{ form.notes }}
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <span class="material-icons">save</span>
+                    Save Progress
+                </button>
+                <a href="{% url 'book_detail' book.pk %}" class="btn btn-secondary btn-lg">
+                    <span class="material-icons">close</span>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
