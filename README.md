@@ -259,5 +259,3 @@ Built with:
 **Developed by: LEVVIE-LIVVIE**
 
 ---
-
-**Enjoy your Google-level awesome library management system! 📚✨**
